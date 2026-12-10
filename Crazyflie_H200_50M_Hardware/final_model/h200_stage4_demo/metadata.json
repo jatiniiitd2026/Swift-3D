@@ -1,0 +1,13 @@
+{
+  "obs_dim": 43,
+  "action_dim": 4,
+  "mass_kg": 0.039,
+  "max_total_thrust_N": 0.6,
+  "max_thrust_accel_mps2": 15.384615384615383,
+  "max_body_rate_rad_s": [
+    3.2,
+    3.2,
+    2.0
+  ],
+  "checkpoint": "runs/h200_four_gate/best_stage4.pt"
+}

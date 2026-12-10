@@ -1,0 +1,112 @@
+device: auto
+observation:
+  attitude_noise_deg: 0.4
+  normalizer_clip: 10.0
+  position_noise_std: 0.02
+  use_running_normalizer: true
+  velocity_noise_std: 0.04
+ppo:
+  clip_ratio: 0.2
+  entropy_coef: 0.001
+  eval_episodes: 64
+  eval_every_steps: 2000000
+  gae_lambda: 0.95
+  gamma: 0.99
+  hidden_sizes:
+  - 128
+  - 128
+  leaky_relu_slope: 0.2
+  learning_rate: 0.0003
+  max_grad_norm: 1.0
+  minibatch_size: 16384
+  rollout_steps: 256
+  save_every_steps: 2000000
+  target_kl: 0.03
+  total_env_steps: 180000000
+  update_epochs: 4
+  value_coef: 0.5
+reward:
+  crash_penalty: 5.0
+  gate_bonus: 1.0
+  lambda_action_smoothness: -0.0002
+  lambda_body_rate: -0.0002
+  lambda_perception: 0.0
+  lambda_perception_angle: -10.0
+  lambda_progress: 1.0
+robustness:
+  domain_randomization: false
+  drag_scale_range:
+  - 1.0
+  - 1.0
+  mass_scale_range:
+  - 1.0
+  - 1.0
+  motor_tau_scale_range:
+  - 1.0
+  - 1.0
+  thrust_scale_range:
+  - 1.0
+  - 1.0
+run_name: swift3d_no_perception_180m_val_02
+seed: 7
+sim:
+  body_radius: 0.18
+  dt: 0.01
+  episode_steps: 1500
+  gate_frame_radius: 0.08
+  init_pos_noise: 0.35
+  init_speed_max: 4.5
+  init_speed_min: 1.5
+  init_vel_noise: 0.6
+  init_yaw_noise_deg: 12.0
+  num_envs: 2048
+  substeps: 2
+  world_max:
+  - 18.0
+  - 18.0
+  - 10.0
+  world_min:
+  - -18.0
+  - -18.0
+  - 0.05
+track:
+  file: /Home/yash23607/swift3d_workspace/swift3d_project/tracks/validation/additional/validation_new_02.yaml
+vehicle:
+  angular_drag:
+  - 0.003
+  - 0.003
+  - 0.004
+  arm_length: 0.145
+  inertia_diag:
+  - 0.007
+  - 0.007
+  - 0.012
+  linear_drag:
+  - 0.16
+  - 0.16
+  - 0.22
+  mass: 0.87
+  max_body_rate:
+  - 10.0
+  - 10.0
+  - 6.0
+  max_motor_omega: 2000.0
+  max_rate_torque:
+  - 0.75
+  - 0.75
+  - 0.35
+  max_total_thrust: 35.0
+  motor_time_constant: 0.03
+  quadratic_drag:
+  - 0.035
+  - 0.035
+  - 0.055
+  rate_damping:
+  - 0.008
+  - 0.008
+  - 0.006
+  rate_kp:
+  - 0.055
+  - 0.055
+  - 0.035
+  yaw_moment_ratio: 0.015

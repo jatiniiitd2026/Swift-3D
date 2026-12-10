@@ -1,0 +1,10 @@
+torch>=2.2
+numpy>=1.26
+PyYAML>=6.0
+tensorboard>=2.15
+matplotlib>=3.8
+pytest>=8.0
+# Optional for perception / residual fitting:
+# opencv-python>=4.9
+# scikit-learn>=1.4
+# joblib>=1.3

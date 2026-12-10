@@ -1,0 +1,7 @@
+{
+  "python": "3.11.18",
+  "torch": "2.6.0+cu124",
+  "cuda_build": "12.4",
+  "numpy": "2.4.6",
+  "platform": "Linux-5.4.0-204-generic-x86_64-with-glibc2.31"
+}

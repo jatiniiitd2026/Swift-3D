@@ -1,0 +1,81 @@
+seed: 7
+run_name: swift3d_10m
+
+device: auto
+
+sim:
+  dt: 0.01
+  substeps: 2
+  num_envs: 2048
+  episode_steps: 1500
+  world_min: [-18.0, -18.0, 0.05]
+  world_max: [18.0, 18.0, 10.0]
+  body_radius: 0.18
+  gate_frame_radius: 0.08
+  init_pos_noise: 0.35
+  init_vel_noise: 0.6
+  init_yaw_noise_deg: 12.0
+  init_speed_min: 1.5
+  init_speed_max: 4.5
+
+vehicle:
+  mass: 0.87
+  max_total_thrust: 35.0
+  arm_length: 0.145
+  inertia_diag: [0.007, 0.007, 0.012]
+  max_motor_omega: 2000.0
+  motor_time_constant: 0.03
+  yaw_moment_ratio: 0.015
+  rate_kp: [0.055, 0.055, 0.035]
+  rate_damping: [0.008, 0.008, 0.006]
+  max_body_rate: [10.0, 10.0, 6.0]
+  max_rate_torque: [0.75, 0.75, 0.35]
+  linear_drag: [0.16, 0.16, 0.22]
+  quadratic_drag: [0.035, 0.035, 0.055]
+  angular_drag: [0.003, 0.003, 0.004]
+
+observation:
+  position_noise_std: 0.02
+  velocity_noise_std: 0.04
+  attitude_noise_deg: 0.4
+  use_running_normalizer: true
+  normalizer_clip: 10.0
+
+reward:
+  # Extended Data Table 1a from the paper
+  lambda_progress: 1.0
+  lambda_perception: 0.02
+  lambda_perception_angle: -10.0
+  lambda_body_rate: -0.0002
+  lambda_action_smoothness: -0.0002
+  crash_penalty: 5.0
+  gate_bonus: 1.0
+
+ppo:
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  learning_rate: 0.0003
+  hidden_sizes: [128, 128]
+  leaky_relu_slope: 0.2
+  rollout_steps: 256
+  update_epochs: 4
+  minibatch_size: 16384
+  value_coef: 0.5
+  entropy_coef: 0.001
+  max_grad_norm: 1.0
+  target_kl: 0.03
+  total_env_steps: 10000000
+  save_every_steps: 2000000
+  eval_every_steps: 2000000
+  eval_episodes: 64
+
+track:
+  file: tracks/sample_7gate.yaml
+
+robustness:
+  domain_randomization: false
+  mass_scale_range: [1.0, 1.0]
+  thrust_scale_range: [1.0, 1.0]
+  drag_scale_range: [1.0, 1.0]
+  motor_tau_scale_range: [1.0, 1.0]

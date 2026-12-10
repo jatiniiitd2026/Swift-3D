@@ -1,0 +1,50 @@
+_base_: swift_base.yaml
+run_name: crazyflie_demo
+demo:
+  lookahead: true
+  command_delay_steps: 1
+  lap_bonus: 4.0
+  max_speed: 1.4
+sim:
+  dt: 0.02
+  substeps: 2
+  num_envs: 1024
+  episode_steps: 600
+  world_min: [-4.0, -4.0, 0.12]
+  world_max: [4.0, 4.0, 2.4]
+  body_radius: 0.075
+  gate_frame_radius: 0.025
+  init_distance: [0.65, 1.25]
+  init_pos_noise: 0.23
+  init_vel_noise: 0.08
+  init_speed_min: 0.0
+  init_speed_max: 0.3
+# Provisional assembled mass and propulsion/controller/drag estimates.
+vehicle:
+  mass: 0.039
+  max_total_thrust: 0.60
+  arm_length: 0.046
+  inertia_diag: [0.000019, 0.000019, 0.000031]
+  motor_time_constant: 0.055
+  yaw_moment_ratio: 0.005
+  max_motor_omega: 2600.0
+  rate_kp: [0.00032, 0.00032, 0.00018]
+  rate_damping: [0.00002, 0.00002, 0.00002]
+  max_body_rate: [3.2, 3.2, 2.0]
+  max_rate_torque: [0.004, 0.004, 0.001]
+  linear_drag: [0.008, 0.008, 0.009]
+  quadratic_drag: [0.001, 0.001, 0.002]
+  angular_drag: [0.00002, 0.00002, 0.00003]
+reward:
+  lambda_perception: 0.0
+  gate_bonus: 3.0
+  crash_penalty: 6.0
+ppo:
+  gamma: 0.995
+  rollout_steps: 128
+  minibatch_size: 8192
+  total_env_steps: 3000000
+  save_every_steps: 500000
+  eval_every_steps: 500000
+track:
+  file: tracks/demo/single.yaml

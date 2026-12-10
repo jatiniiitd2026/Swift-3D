@@ -1,0 +1,33 @@
+from __future__ import annotations
+from pathlib import Path
+import yaml
+import torch
+from .math3d import normalize
+
+
+class Track:
+    def __init__(self, path: str | Path, device: torch.device):
+        with Path(path).open("r", encoding="utf-8") as f:
+            data = yaml.safe_load(f)
+        gates = data["gates"]
+        self.center = torch.tensor([g["center"] for g in gates], dtype=torch.float32, device=device)
+        self.normal = normalize(torch.tensor([g["normal"] for g in gates], dtype=torch.float32, device=device))
+        raw_up = normalize(torch.tensor([g["up"] for g in gates], dtype=torch.float32, device=device))
+        self.right = normalize(torch.cross(self.normal, raw_up, dim=-1))
+        self.up = normalize(torch.cross(self.right, self.normal, dim=-1))
+        self.width = torch.tensor([g["width"] for g in gates], dtype=torch.float32, device=device)
+        self.height = torch.tensor([g["height"] for g in gates], dtype=torch.float32, device=device)
+        self.num_gates = len(gates)
+        corners = []
+        for i in range(self.num_gates):
+            c, r, u = self.center[i], self.right[i], self.up[i]
+            hw, hh = self.width[i]/2, self.height[i]/2
+            corners.append(torch.stack((c-r*hw-u*hh, c+r*hw-u*hh, c+r*hw+u*hh, c-r*hw+u*hh)))
+        self.corners = torch.stack(corners, dim=0)
+
+    def gather(self, gate_idx: torch.Tensor):
+        idx = gate_idx % self.num_gates
+        return (
+            self.center[idx], self.normal[idx], self.right[idx], self.up[idx],
+            self.width[idx], self.height[idx], self.corners[idx]
+        )

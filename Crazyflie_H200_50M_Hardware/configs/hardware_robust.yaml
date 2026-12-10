@@ -1,0 +1,12 @@
+_base_: swift_base.yaml
+run_name: swift3d_hardware_robust
+robustness:
+  domain_randomization: true
+  mass_scale_range: [0.95, 1.05]
+  thrust_scale_range: [0.92, 1.05]
+  drag_scale_range: [0.8, 1.25]
+  motor_tau_scale_range: [0.8, 1.25]
+observation:
+  position_noise_std: 0.05
+  velocity_noise_std: 0.10
+  attitude_noise_deg: 1.0

@@ -1,0 +1,8 @@
+# Canonical simulator settings for the final evaluation framework (evalkit).
+# Inherits sim/vehicle/observation/reward/robustness from swift_base.yaml unchanged.
+# evalkit verifies at runtime that these sections equal (a) every legacy eval config and
+# (b) the config embedded in each evaluated checkpoint. track.file is overridden per run.
+_base_: swift_base.yaml
+run_name: final_eval
+track:
+  file: tracks/validation/additional/validation_new_00.yaml

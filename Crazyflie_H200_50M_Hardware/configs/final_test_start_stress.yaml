@@ -1,0 +1,10 @@
+# Start-position stress test (config-only change to the spawn distribution; simulator code unchanged).
+# Nominal (training/validation): init_pos_noise 0.35 m, speed 1.5-4.5 m/s, yaw noise 12 deg.
+# The spawn distance 2-4 m behind a uniformly random start gate is hard-coded in env.reset and is NOT changed.
+_base_: final_eval_base.yaml
+run_name: final_test_start_stress
+sim:
+  init_pos_noise: 1.0
+  init_speed_min: 0.0
+  init_speed_max: 1.0
+  init_yaw_noise_deg: 30.0

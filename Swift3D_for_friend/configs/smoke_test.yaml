@@ -1,0 +1,13 @@
+_base_: swift_base.yaml
+run_name: smoke_test
+sim:
+  num_envs: 32
+  episode_steps: 128
+ppo:
+  rollout_steps: 16
+  update_epochs: 2
+  minibatch_size: 256
+  total_env_steps: 1024
+  save_every_steps: 1024
+  eval_every_steps: 1024
+  eval_episodes: 32

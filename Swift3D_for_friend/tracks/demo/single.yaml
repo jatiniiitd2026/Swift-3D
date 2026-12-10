@@ -1,0 +1,2 @@
+gates:
+  - {center: [0.0, 0.0, 1.0], normal: [1, 0, 0], up: [0, 0, 1], width: 1.0, height: 1.0}
